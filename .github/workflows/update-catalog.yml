@@ -1,0 +1,50 @@
+name: Update catalog
+
+# Rebuilds manifest.json from the latest release of every repository in
+# plugins.json. Runs hourly, on demand, and when a plugin repository sends a
+# plugin_release_published repository_dispatch.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [plugin_release_published]
+  push:
+    branches: [main]
+    paths: [plugins.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Update manifest.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: go run ./cmd/update-catalog
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet manifest.json; then
+            echo "Catalog unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Update catalog"
+          git push

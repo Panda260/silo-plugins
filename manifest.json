@@ -1,0 +1,289 @@
+{
+  "plugins": [
+    {
+      "manifest": {
+        "plugin_id": "panda260.betterposters",
+        "version": "0.1.0",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "metadata_provider.v1",
+            "id": "betterposters",
+            "display_name": "BetterPosters",
+            "description": "Styled btttr.cc posters for movies and series, looked up by IMDb or TMDB ID.",
+            "metadata": {
+              "default_priority": {
+                "movie": 1,
+                "series": 1
+              },
+              "lookup_images": true,
+              "lookup_provider_ids": [
+                "imdb",
+                "tmdb"
+              ]
+            }
+          }
+        ],
+        "global_config_schema": [
+          {
+            "key": "posters",
+            "title": "Posters",
+            "description": "What the btttr.cc posters show.",
+            "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"trend_tags\":{\"type\":\"boolean\",\"default\":true},\"quality_tags\":{\"type\":\"boolean\",\"default\":false},\"genre\":{\"type\":\"boolean\",\"default\":true},\"rating\":{\"type\":\"boolean\",\"default\":true},\"rating_source\":{\"type\":\"string\",\"enum\":[\"average\",\"imdb\",\"tmdb\",\"rotten_tomatoes\",\"metacritic\",\"trakt\",\"letterboxd\",\"roger_ebert\"],\"default\":\"average\"},\"age_rating\":{\"type\":\"boolean\",\"default\":false},\"language\":{\"type\":\"string\",\"enum\":[\"auto\",\"en\",\"de\",\"es\",\"fr\",\"it\",\"nl\",\"pl\",\"pt-BR\",\"pt-PT\",\"ru\",\"tr\",\"ar\",\"ja\",\"ko\",\"zh\",\"hi\",\"sv\",\"cs\"],\"default\":\"auto\"},\"tmdb_fallback\":{\"type\":\"boolean\",\"default\":true},\"verify\":{\"type\":\"boolean\",\"default\":true}}}",
+            "admin_form": {
+              "fields": [
+                {
+                  "key": "trend_tags",
+                  "label": "Trend badges",
+                  "description": "Badges such as Trending, New or a chart position.",
+                  "control": 5,
+                  "default_value": true
+                },
+                {
+                  "key": "quality_tags",
+                  "label": "Quality badges",
+                  "description": "Badges such as 4K, Dolby Vision or Atmos.",
+                  "control": 5,
+                  "default_value": false
+                },
+                {
+                  "key": "genre",
+                  "label": "Genre",
+                  "description": "Show the genre line.",
+                  "control": 5,
+                  "default_value": true
+                },
+                {
+                  "key": "rating",
+                  "label": "Rating",
+                  "description": "Show a rating badge.",
+                  "control": 5,
+                  "default_value": true
+                },
+                {
+                  "key": "rating_source",
+                  "label": "Rating source",
+                  "description": "Which rating the badge shows.",
+                  "control": 6,
+                  "default_value": "average",
+                  "options": [
+                    {
+                      "value": "average",
+                      "label": "Average of all sources"
+                    },
+                    {
+                      "value": "imdb",
+                      "label": "IMDb"
+                    },
+                    {
+                      "value": "tmdb",
+                      "label": "TMDB"
+                    },
+                    {
+                      "value": "rotten_tomatoes",
+                      "label": "Rotten Tomatoes"
+                    },
+                    {
+                      "value": "metacritic",
+                      "label": "Metacritic"
+                    },
+                    {
+                      "value": "trakt",
+                      "label": "Trakt"
+                    },
+                    {
+                      "value": "letterboxd",
+                      "label": "Letterboxd"
+                    },
+                    {
+                      "value": "roger_ebert",
+                      "label": "Roger Ebert"
+                    }
+                  ],
+                  "show_when": [
+                    {
+                      "field": "rating",
+                      "equals": [
+                        "true"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "age_rating",
+                  "label": "Age rating",
+                  "description": "Show the age rating, such as PG-13 or TV-MA.",
+                  "control": 5,
+                  "default_value": false
+                },
+                {
+                  "key": "language",
+                  "label": "Poster language",
+                  "description": "Language of the poster text. \"Follow the library language\" uses each library's metadata language and falls back to English when btttr.cc does not render it.",
+                  "control": 6,
+                  "default_value": "auto",
+                  "options": [
+                    {
+                      "value": "auto",
+                      "label": "Follow the library language"
+                    },
+                    {
+                      "value": "en",
+                      "label": "English"
+                    },
+                    {
+                      "value": "de",
+                      "label": "German"
+                    },
+                    {
+                      "value": "es",
+                      "label": "Spanish"
+                    },
+                    {
+                      "value": "fr",
+                      "label": "French"
+                    },
+                    {
+                      "value": "it",
+                      "label": "Italian"
+                    },
+                    {
+                      "value": "nl",
+                      "label": "Dutch"
+                    },
+                    {
+                      "value": "pl",
+                      "label": "Polish"
+                    },
+                    {
+                      "value": "pt-BR",
+                      "label": "Portuguese (Brazil)"
+                    },
+                    {
+                      "value": "pt-PT",
+                      "label": "Portuguese (Portugal)"
+                    },
+                    {
+                      "value": "ru",
+                      "label": "Russian"
+                    },
+                    {
+                      "value": "tr",
+                      "label": "Turkish"
+                    },
+                    {
+                      "value": "ar",
+                      "label": "Arabic"
+                    },
+                    {
+                      "value": "ja",
+                      "label": "Japanese"
+                    },
+                    {
+                      "value": "ko",
+                      "label": "Korean"
+                    },
+                    {
+                      "value": "zh",
+                      "label": "Chinese"
+                    },
+                    {
+                      "value": "hi",
+                      "label": "Hindi"
+                    },
+                    {
+                      "value": "sv",
+                      "label": "Swedish"
+                    },
+                    {
+                      "value": "cs",
+                      "label": "Czech"
+                    }
+                  ]
+                },
+                {
+                  "key": "tmdb_fallback",
+                  "label": "Use TMDB ID when there is no IMDb ID",
+                  "description": "Look titles without an IMDb ID up by their TMDB ID.",
+                  "control": 5,
+                  "default_value": true
+                },
+                {
+                  "key": "verify",
+                  "label": "Skip titles without a styled poster",
+                  "description": "Ask btttr.cc first and offer nothing for titles it has no styled poster for, so the poster from your other providers stays. Off: every title gets a btttr.cc URL, which for unknown titles is a plain poster without overlays.",
+                  "control": 5,
+                  "default_value": true
+                }
+              ],
+              "submit_label": "Save"
+            }
+          }
+        ],
+        "category": "Metadata",
+        "presentation": {
+          "display_name": "BetterPosters",
+          "summary": "Styled movie and series posters from btttr.cc, with rating, genre and quality badges.",
+          "description_markdown": "Adds [btttr.cc](https://btttr.cc) as a poster source. Posters carry optional overlays: trend badges, quality badges (4K, Dolby Vision, Atmos), genre, a rating from the source you choose, and the age rating, in 18 languages.\n\nBetterPosters only supplies posters. It never matches titles and adds no metadata; it looks each movie or series up by the IMDb ID (or TMDB ID) that TMDB or TVDB already matched. Titles btttr.cc does not know keep their current poster.\n\nThis is an unofficial community plugin; the artwork comes from btttr.cc.",
+          "setup_markdown": "1. Install the plugin and pick the overlays under its settings.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of the provider list for movies and series. Libraries without a custom provider list pick it up automatically.\n3. Refresh the library's metadata (or a single title) to fetch the new posters.",
+          "homepage_url": "https://btttr.cc",
+          "source_url": "https://github.com/Panda260/silo-plugin-betterposters",
+          "support_url": "https://github.com/Panda260/silo-plugin-betterposters/issues",
+          "changelog_url": "https://github.com/Panda260/silo-plugin-betterposters/releases",
+          "publisher_name": "Panda260",
+          "publisher_url": "https://github.com/Panda260",
+          "license_spdx": "MIT"
+        }
+      },
+      "repo_url": "https://github.com/Panda260/silo-plugin-betterposters",
+      "checksums_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/checksums.txt",
+      "bundle_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin.sigstore.json",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-darwin-arm64",
+          "checksum": "2e246cb6abe6b9b4b079fd1d35e63a044c6bd12869325d68cb3f421ae5e687b5"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-freebsd-amd64",
+          "checksum": "ceebce8fa25d70099e1b2a03e02c70e4295fa5753b470870690248534ac6b286"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-freebsd-arm64",
+          "checksum": "4206af330888c5810990ae29f579a3ede0ff8813b7adfc26f49fbfde01359765"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-linux-amd64",
+          "checksum": "30cc1f4b5f7fc4d8560453dc644bcf981105b116919c5d88e496aac466a75aa0"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-linux-arm64",
+          "checksum": "0104c8a0cdc4233d8e6c5a782f276fea4c7dc6d253481c59e5ba47f884381e39"
+        }
+      },
+      "tag": "v0.1.0",
+      "source_commit": "29173096bc42ecf180db97c8f8770288798b6aea"
+    }
+  ]
+}

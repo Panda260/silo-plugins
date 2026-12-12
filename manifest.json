@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "panda260.betterposters",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -258,32 +258,32 @@
         }
       },
       "repo_url": "https://github.com/Panda260/silo-plugin-betterposters",
-      "checksums_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/checksums.txt",
-      "bundle_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin.sigstore.json",
+      "checksums_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/checksums.txt",
+      "bundle_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-darwin-arm64",
-          "checksum": "2e246cb6abe6b9b4b079fd1d35e63a044c6bd12869325d68cb3f421ae5e687b5"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-darwin-arm64",
+          "checksum": "a2590ca0d97014ddbbc5ca7be4603b9cec5b650a15b7774719d0512ad675f5d5"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-freebsd-amd64",
-          "checksum": "ceebce8fa25d70099e1b2a03e02c70e4295fa5753b470870690248534ac6b286"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-freebsd-amd64",
+          "checksum": "a5660eb551e76e082a197ef701ced6b825cf75af20c3d52f09a356dec53fe7f2"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-freebsd-arm64",
-          "checksum": "4206af330888c5810990ae29f579a3ede0ff8813b7adfc26f49fbfde01359765"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-freebsd-arm64",
+          "checksum": "ec82d15133af11472b5fbd97de91468acd5fd078c6da32333c9e2d28b5f2da7f"
         },
         "linux/amd64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-linux-amd64",
-          "checksum": "30cc1f4b5f7fc4d8560453dc644bcf981105b116919c5d88e496aac466a75aa0"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-linux-amd64",
+          "checksum": "aa852c85fc840e118ef9fa84080e3615d2e217c45cf2cf641eb69394dfe09960"
         },
         "linux/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.0/plugin-linux-arm64",
-          "checksum": "0104c8a0cdc4233d8e6c5a782f276fea4c7dc6d253481c59e5ba47f884381e39"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-linux-arm64",
+          "checksum": "610db34996683c478943281cc85d7cf9106afe10a056e2c1fa0420d13311088a"
         }
       },
-      "tag": "v0.1.0",
-      "source_commit": "29173096bc42ecf180db97c8f8770288798b6aea"
+      "tag": "v0.1.1",
+      "source_commit": "c6f39ae796c680d495ae22b5fbf56d24a2458e75"
     }
   ]
 }

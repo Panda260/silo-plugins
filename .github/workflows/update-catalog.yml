@@ -32,12 +32,15 @@ jobs:
           go-version-file: go.mod
 
       - name: Update manifest.json
+        id: update
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
         run: go run ./cmd/update-catalog
 
+      # Also runs when one plugin failed, so the others' updates are kept.
       - name: Commit changes
+        if: success() || (failure() && steps.update.conclusion == 'failure')
         run: |
           if git diff --quiet manifest.json; then
             echo "Catalog unchanged."

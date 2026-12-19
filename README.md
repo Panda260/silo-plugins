@@ -1,4 +1,4 @@
-# Panda260 Silo Plugins
+# Panda260's plugins for Silo
 
 Plugin catalog for [Silo](https://github.com/Silo-Server/silo-server) with
 all plugins by Panda260.

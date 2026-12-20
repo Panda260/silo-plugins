@@ -284,6 +284,477 @@
       },
       "tag": "v0.1.1",
       "source_commit": "c6f39ae796c680d495ae22b5fbf56d24a2458e75"
+    },
+    {
+      "manifest": {
+        "plugin_id": "panda260.network-access.netbird",
+        "version": "0.1.4",
+        "silo_api_version": "v1",
+        "supported_platforms": [
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          },
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "network_access_provider.v1",
+            "id": "netbird",
+            "display_name": "NetBird",
+            "network_access_provider": {
+              "provider": "netbird",
+              "display_name": "NetBird"
+            }
+          },
+          {
+            "type": "auth_provider.v1",
+            "id": "netbird",
+            "display_name": "NetBird",
+            "description": "Sign in as the owner of the device a request came from over NetBird.",
+            "metadata": {
+              "display_name": "NetBird"
+            },
+            "auth_modes": [
+              "network"
+            ]
+          }
+        ],
+        "global_config_schema": [
+          {
+            "key": "netbird",
+            "title": "NetBird",
+            "description": "Settings shared by all hosts. Each host keeps its own NetBird identity and certificate.",
+            "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"management_url\":{\"type\":\"string\",\"default\":\"https://api.netbird.io:443\"},\"hostname_prefix\":{\"type\":\"string\",\"pattern\":\"^[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?$\",\"default\":\"silo\"},\"setup_key\":{\"type\":\"string\",\"writeOnly\":true},\"discovery\":{\"type\":\"string\",\"enum\":[\"on\",\"off\"],\"default\":\"on\"},\"certificate\":{\"type\":\"string\",\"enum\":[\"none\",\"acme\",\"manual\"],\"default\":\"none\"},\"dns_provider\":{\"type\":\"string\",\"enum\":[\"\",\"cloudflare\",\"hetzner\",\"desec\",\"rfc2136\"],\"default\":\"\"},\"dns_api_token\":{\"type\":\"string\",\"writeOnly\":true},\"rfc2136_nameserver\":{\"type\":\"string\"},\"rfc2136_tsig_key\":{\"type\":\"string\"},\"rfc2136_tsig_algorithm\":{\"type\":\"string\",\"enum\":[\"hmac-sha256\",\"hmac-sha384\",\"hmac-sha512\",\"hmac-sha1\"],\"default\":\"hmac-sha256\"},\"rfc2136_tsig_secret\":{\"type\":\"string\",\"writeOnly\":true},\"acme_email\":{\"type\":\"string\"},\"acme_directory_url\":{\"type\":\"string\",\"default\":\"https://acme-v02.api.letsencrypt.org/directory\"},\"tls_certificate\":{\"type\":\"string\"},\"tls_private_key\":{\"type\":\"string\",\"writeOnly\":true},\"api_token\":{\"type\":\"string\",\"writeOnly\":true},\"api_url\":{\"type\":\"string\"},\"sign_in_group\":{\"type\":\"string\"},\"admin_group\":{\"type\":\"string\"},\"routing_peers\":{\"type\":\"string\",\"enum\":[\"refuse\",\"allow\"],\"default\":\"refuse\"}}}",
+            "admin_form": {
+              "fields": [
+                {
+                  "key": "management_url",
+                  "label": "Management URL",
+                  "description": "NetBird Cloud uses https://api.netbird.io:443. For a self-hosted NetBird, enter your management address, for example https://netbird.example.com:443.",
+                  "control": 1,
+                  "default_value": "https://api.netbird.io:443"
+                },
+                {
+                  "key": "hostname_prefix",
+                  "label": "Hostname",
+                  "description": "Device name in NetBird. The API host uses it as entered; proxy nodes use \u003chostname\u003e-proxy-\u003cnode id\u003e. NetBird appends a number if the name is taken.",
+                  "control": 1,
+                  "default_value": "silo"
+                },
+                {
+                  "key": "setup_key",
+                  "label": "Setup key",
+                  "description": "Recommended. A reusable NetBird setup key enrolls the API host and every proxy without interaction, and its peers never need to log in again. Leave empty to approve each host through a login link instead.",
+                  "control": 3,
+                  "secret": true
+                },
+                {
+                  "key": "discovery",
+                  "label": "Discovery",
+                  "description": "Whether Silo apps on your NetBird network can find this server by its short hostname.",
+                  "control": 6,
+                  "default_value": "on",
+                  "options": [
+                    {
+                      "value": "on",
+                      "label": "On",
+                      "description": "The API host answers on port 80, so Silo apps can find it by its short name. Without HTTPS, Silo itself is served there; with HTTPS, port 80 only redirects to the HTTPS address."
+                    },
+                    {
+                      "value": "off",
+                      "label": "Off",
+                      "description": "Without HTTPS, people enter the reported address. With HTTPS, port 80 stays closed."
+                    }
+                  ]
+                },
+                {
+                  "key": "certificate",
+                  "label": "Certificate",
+                  "description": "HTTPS is optional. It needs a DNS domain you own, set in the NetBird dashboard settings, because NetBird issues no certificates.",
+                  "control": 6,
+                  "default_value": "none",
+                  "options": [
+                    {
+                      "value": "none",
+                      "label": "None (plain HTTP over NetBird)",
+                      "description": "Serves Silo at http://\u003cNetBird address\u003e. WireGuard encrypts the traffic between peers; no domain or certificate is needed."
+                    },
+                    {
+                      "value": "acme",
+                      "label": "Obtain automatically (Let's Encrypt, DNS challenge)",
+                      "description": "Needs a NetBird DNS domain you own and an API token for the DNS provider that hosts it. Renews on its own."
+                    },
+                    {
+                      "value": "manual",
+                      "label": "Use my certificate",
+                      "description": "Paste a certificate for the node's NetBird DNS name, or a wildcard for its domain. You renew it yourself."
+                    }
+                  ]
+                },
+                {
+                  "key": "dns_provider",
+                  "label": "DNS provider",
+                  "description": "Where the certificate's DNS challenge record is published.",
+                  "control": 6,
+                  "default_value": "",
+                  "options": [
+                    {
+                      "label": "Choose…",
+                      "description": "Select the provider that hosts your NetBird DNS domain."
+                    },
+                    {
+                      "value": "cloudflare",
+                      "label": "Cloudflare",
+                      "description": "API token with Zone:Read and DNS:Edit for the zone."
+                    },
+                    {
+                      "value": "hetzner",
+                      "label": "Hetzner",
+                      "description": "API token of the Hetzner Console project that holds the zone."
+                    },
+                    {
+                      "value": "desec",
+                      "label": "deSEC",
+                      "description": "deSEC API token."
+                    },
+                    {
+                      "value": "rfc2136",
+                      "label": "RFC 2136 (BIND, PowerDNS, Knot, Technitium…)",
+                      "description": "A DNS server that accepts TSIG-signed dynamic updates."
+                    }
+                  ],
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "dns_api_token",
+                  "label": "DNS API token",
+                  "description": "Token the plugin uses to publish and remove the _acme-challenge TXT record.",
+                  "control": 3,
+                  "secret": true,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    },
+                    {
+                      "field": "dns_provider",
+                      "equals": [
+                        "cloudflare",
+                        "hetzner",
+                        "desec"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "rfc2136_nameserver",
+                  "label": "Name server",
+                  "description": "Primary name server that accepts dynamic updates for the zone, as host or host:port.",
+                  "control": 1,
+                  "placeholder": "ns1.example.com:53",
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    },
+                    {
+                      "field": "dns_provider",
+                      "equals": [
+                        "rfc2136"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "rfc2136_tsig_key",
+                  "label": "TSIG key name",
+                  "description": "Name of the TSIG key allowed to update the zone.",
+                  "control": 1,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    },
+                    {
+                      "field": "dns_provider",
+                      "equals": [
+                        "rfc2136"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "rfc2136_tsig_algorithm",
+                  "label": "TSIG algorithm",
+                  "description": "Algorithm of the TSIG key.",
+                  "control": 6,
+                  "default_value": "hmac-sha256",
+                  "options": [
+                    {
+                      "value": "hmac-sha256",
+                      "label": "HMAC-SHA256"
+                    },
+                    {
+                      "value": "hmac-sha384",
+                      "label": "HMAC-SHA384"
+                    },
+                    {
+                      "value": "hmac-sha512",
+                      "label": "HMAC-SHA512"
+                    },
+                    {
+                      "value": "hmac-sha1",
+                      "label": "HMAC-SHA1"
+                    }
+                  ],
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    },
+                    {
+                      "field": "dns_provider",
+                      "equals": [
+                        "rfc2136"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "rfc2136_tsig_secret",
+                  "label": "TSIG secret",
+                  "description": "Base64 secret of the TSIG key.",
+                  "control": 3,
+                  "secret": true,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    },
+                    {
+                      "field": "dns_provider",
+                      "equals": [
+                        "rfc2136"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "acme_email",
+                  "label": "Contact email",
+                  "description": "Optional. Passed to the certificate authority with the account.",
+                  "control": 1,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "acme_directory_url",
+                  "label": "ACME directory URL",
+                  "description": "Let's Encrypt by default. Use another ACME CA, such as your own step-ca, only if every device trusts it.",
+                  "control": 1,
+                  "default_value": "https://acme-v02.api.letsencrypt.org/directory",
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "acme"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "tls_certificate",
+                  "label": "Certificate (PEM)",
+                  "description": "Certificate chain in PEM format, leaf first.",
+                  "control": 2,
+                  "rows": 6,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "manual"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "tls_private_key",
+                  "label": "Private key (PEM)",
+                  "description": "Private key of the certificate in PEM format.",
+                  "control": 2,
+                  "secret": true,
+                  "rows": 6,
+                  "show_when": [
+                    {
+                      "field": "certificate",
+                      "equals": [
+                        "manual"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "key": "api_token",
+                  "label": "NetBird API token",
+                  "description": "Optional; turns on sign-in with NetBird identity. A personal access token of a NetBird service user that may read peers, users, routes and networks.",
+                  "control": 3,
+                  "secret": true
+                },
+                {
+                  "key": "api_url",
+                  "label": "NetBird API URL",
+                  "description": "Optional. Defaults to the management URL's address, where NetBird serves its API.",
+                  "control": 1
+                },
+                {
+                  "key": "sign_in_group",
+                  "label": "Sign-in group",
+                  "description": "Optional NetBird group. When set, only devices in this group (or in the admin group) can sign in. Leave empty to let every device a person owns sign in.",
+                  "control": 1
+                },
+                {
+                  "key": "admin_group",
+                  "label": "Admin group",
+                  "description": "Optional NetBird group. People with a device in it sign in as Silo admins and everyone else as regular users. Leave empty to leave roles to Silo.",
+                  "control": 1
+                },
+                {
+                  "key": "routing_peers",
+                  "label": "Routing peers",
+                  "description": "Whether devices that route traffic for other machines can sign in with their owner's identity. Exit nodes are not affected.",
+                  "control": 6,
+                  "default_value": "refuse",
+                  "options": [
+                    {
+                      "value": "refuse",
+                      "label": "Cannot sign in",
+                      "description": "Devices that route a network or act as a network router never sign in: NetBird masquerades routed traffic by default, which would make everyone behind them look like their owner."
+                    },
+                    {
+                      "value": "allow",
+                      "label": "Can sign in",
+                      "description": "Only for networks whose routers never masquerade traffic toward Silo."
+                    }
+                  ]
+                }
+              ],
+              "sections": [
+                {
+                  "key": "connection",
+                  "title": "NetBird",
+                  "field_keys": [
+                    "management_url",
+                    "hostname_prefix",
+                    "setup_key",
+                    "discovery"
+                  ]
+                },
+                {
+                  "key": "https",
+                  "title": "HTTPS (optional)",
+                  "description": "Off by default: Silo is served over plain HTTP on the NetBird address.",
+                  "collapsible": true,
+                  "collapsed_default": true,
+                  "field_keys": [
+                    "certificate",
+                    "dns_provider",
+                    "dns_api_token",
+                    "rfc2136_nameserver",
+                    "rfc2136_tsig_key",
+                    "rfc2136_tsig_algorithm",
+                    "rfc2136_tsig_secret",
+                    "acme_email",
+                    "acme_directory_url",
+                    "tls_certificate",
+                    "tls_private_key"
+                  ]
+                },
+                {
+                  "key": "sign_in",
+                  "title": "Sign in with NetBird",
+                  "description": "Optional. Turn it on under Settings \u003e Sign-in \u003e Network sign-in in Silo.",
+                  "collapsible": true,
+                  "collapsed_default": true,
+                  "field_keys": [
+                    "api_token",
+                    "api_url",
+                    "sign_in_group",
+                    "admin_group",
+                    "routing_peers"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "metadata": {
+          "configuration_check": true
+        },
+        "category": "Network",
+        "presentation": {
+          "display_name": "NetBird",
+          "summary": "Reach Silo through your NetBird network without opening public ports.",
+          "description_markdown": "Runs a separate NetBird peer on the API host and every proxy, with no NetBird client installed on the server. Exposes the native, Jellyfin and Audiobookshelf listeners on your NetBird network only. By default Silo is served over plain HTTP on the peer's NetBird address; WireGuard already encrypts the traffic between peers, and no domain or certificate is needed. Optionally, the plugin serves HTTPS on the peer's NetBird DNS name with a certificate it obtains through a DNS challenge or one you paste. With Discovery on, the API host also answers on port 80 so Silo apps can find it by its short name. Optionally, people whose device reaches Silo over NetBird sign in as the device's owner with no password; NetBird groups decide who can and with which role.",
+          "setup_markdown": "1. In the NetBird dashboard, allow your devices to reach the Silo peer on TCP 80 (and 8096, 13378 as needed).\n2. Create a reusable setup key, or leave it empty to approve each host through a login link.\n3. Save, then select Connect in Settings \u003e Network Access. Silo is reachable at the reported http://\u003cNetBird address\u003e.\n4. Optional: for HTTPS, set a DNS domain you own in the NetBird settings, then choose a certificate under HTTPS and allow TCP 443.\n5. To let people sign in with their NetBird identity, add a service user's API token and turn on NetBird under Settings \u003e Sign-in \u003e Network sign-in.",
+          "homepage_url": "https://github.com/Panda260/silo-plugin-netbird",
+          "source_url": "https://github.com/Panda260/silo-plugin-netbird",
+          "support_url": "https://github.com/Panda260/silo-plugin-netbird/issues",
+          "changelog_url": "https://github.com/Panda260/silo-plugin-netbird/releases",
+          "publisher_name": "Panda260",
+          "publisher_url": "https://github.com/Panda260",
+          "license_spdx": "MIT"
+        }
+      },
+      "repo_url": "https://github.com/Panda260/silo-plugin-netbird",
+      "checksums_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.4/checksums.txt",
+      "bundle_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.4/plugin.sigstore.json",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.4/plugin-darwin-arm64",
+          "checksum": "7a5c0fa61ec6bd490c0e296a356b553ea935af8ab11884c2000ba670bdff9b3a"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.4/plugin-linux-amd64",
+          "checksum": "efc063c76177d9652be539ee78d217e2b774bbc1ea119936680a9b07a8f6d021"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.4/plugin-linux-arm64",
+          "checksum": "6ddb03b40a5cb7274f31f7b8654c0894cbb4d96f2997166f5be1a6ace3e925ff"
+        }
+      },
+      "tag": "v0.1.4",
+      "source_commit": "15b9bf5a4ed617f37ce0439e7ca2522644d76e75"
     }
   ]
 }

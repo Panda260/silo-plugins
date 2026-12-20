@@ -3,6 +3,10 @@
     {
       "repository": "Panda260/silo-plugin-betterposters",
       "plugin_id": "panda260.betterposters"
+    },
+    {
+      "repository": "Panda260/silo-plugin-netbird",
+      "plugin_id": "panda260.network-access.netbird"
     }
   ]
 }

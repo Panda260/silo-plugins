@@ -22,6 +22,7 @@ picks up new versions automatically.
 | Plugin | Description |
 | --- | --- |
 | [BetterPosters](https://github.com/Panda260/silo-plugin-betterposters) | Styled movie and series posters from btttr.cc |
+| [NetBird](https://github.com/Panda260/silo-plugin-netbird) | Reach Silo through your NetBird network without opening public ports |
 
 ## How it works
 

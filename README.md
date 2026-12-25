@@ -23,6 +23,7 @@ picks up new versions automatically.
 | --- | --- |
 | [BetterPosters](https://github.com/Panda260/silo-plugin-betterposters) | Styled movie and series posters from btttr.cc |
 | [NetBird](https://github.com/Panda260/silo-plugin-netbird) | Reach Silo through your NetBird network without opening public ports |
+| [Upgrade Guard](https://github.com/Panda260/silo-plugin-upgrade-guard) | Holds back Radarr and Sonarr upgrades while someone is watching the file |
 
 ## How it works
 

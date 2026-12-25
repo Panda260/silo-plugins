@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "panda260.betterposters",
-        "version": "0.1.1",
+        "version": "0.2.0",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -44,6 +44,12 @@
                 "tmdb"
               ]
             }
+          },
+          {
+            "type": "http_routes.v1",
+            "id": "manage",
+            "display_name": "BetterPosters page",
+            "description": "Admin page to switch libraries on or off and replace all posters."
           }
         ],
         "global_config_schema": [
@@ -240,6 +246,77 @@
               ],
               "submit_label": "Save"
             }
+          },
+          {
+            "key": "silo",
+            "title": "Libraries and backfill",
+            "description": "Needed only for the BetterPosters page in the admin menu.",
+            "json_schema": "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"api_key\":{\"type\":\"string\",\"writeOnly\":true}}}",
+            "admin_form": {
+              "fields": [
+                {
+                  "key": "api_key",
+                  "label": "Silo API key",
+                  "description": "An API key with full access that belongs to an administrator. The plugin uses it only against this Silo server, to read libraries, change their provider order and set posters.",
+                  "control": 3,
+                  "secret": true
+                }
+              ],
+              "submit_label": "Save"
+            }
+          }
+        ],
+        "http_routes": [
+          {
+            "id": "manage",
+            "method": "GET",
+            "path": "/manage",
+            "access": "admin",
+            "navigable": true,
+            "navigation_label": "BetterPosters",
+            "navigation_kind": "admin"
+          },
+          {
+            "id": "manage-js",
+            "method": "GET",
+            "path": "/manage.js",
+            "access": "admin"
+          },
+          {
+            "id": "manage-css",
+            "method": "GET",
+            "path": "/manage.css",
+            "access": "admin"
+          },
+          {
+            "id": "progress",
+            "method": "GET",
+            "path": "/api/progress",
+            "access": "admin"
+          },
+          {
+            "id": "libraries",
+            "method": "GET",
+            "path": "/api/libraries",
+            "access": "admin"
+          },
+          {
+            "id": "library-set",
+            "method": "POST",
+            "path": "/api/libraries",
+            "access": "admin"
+          },
+          {
+            "id": "backfill-start",
+            "method": "POST",
+            "path": "/api/backfill/start",
+            "access": "admin"
+          },
+          {
+            "id": "backfill-cancel",
+            "method": "POST",
+            "path": "/api/backfill/cancel",
+            "access": "admin"
           }
         ],
         "category": "Metadata",
@@ -247,7 +324,7 @@
           "display_name": "BetterPosters",
           "summary": "Styled movie and series posters from btttr.cc, with rating, genre and quality badges.",
           "description_markdown": "Adds [btttr.cc](https://btttr.cc) as a poster source. Posters carry optional overlays: trend badges, quality badges (4K, Dolby Vision, Atmos), genre, a rating from the source you choose, and the age rating, in 18 languages.\n\nBetterPosters only supplies posters. It never matches titles and adds no metadata; it looks each movie or series up by the IMDb ID (or TMDB ID) that TMDB or TVDB already matched. Titles btttr.cc does not know keep their current poster.\n\nThis is an unofficial community plugin; the artwork comes from btttr.cc.",
-          "setup_markdown": "1. Install the plugin and pick the overlays under its settings.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of the provider list for movies and series. Libraries without a custom provider list pick it up automatically.\n3. Refresh the library's metadata (or a single title) to fetch the new posters.",
+          "setup_markdown": "1. Pick the overlays in the settings below.\n2. In each movie and TV library's metadata settings, move **BetterPosters** to the top of **Provider Priority**, then refresh the library.\n\nOptional: to switch libraries on or off and replace all existing posters at once, create an API key with full access under **API Keys**, enter it below, and open the **BetterPosters** page in the admin menu.",
           "homepage_url": "https://btttr.cc",
           "source_url": "https://github.com/Panda260/silo-plugin-betterposters",
           "support_url": "https://github.com/Panda260/silo-plugin-betterposters/issues",
@@ -258,32 +335,32 @@
         }
       },
       "repo_url": "https://github.com/Panda260/silo-plugin-betterposters",
-      "checksums_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/checksums.txt",
-      "bundle_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin.sigstore.json",
+      "checksums_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/checksums.txt",
+      "bundle_url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-darwin-arm64",
-          "checksum": "a2590ca0d97014ddbbc5ca7be4603b9cec5b650a15b7774719d0512ad675f5d5"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin-darwin-arm64",
+          "checksum": "2d7043700c5f607e0517007578406c6b3998d6fb9407a2083b20446c06f76039"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-freebsd-amd64",
-          "checksum": "a5660eb551e76e082a197ef701ced6b825cf75af20c3d52f09a356dec53fe7f2"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin-freebsd-amd64",
+          "checksum": "2b3abc71202cb519ba051d793bfa18e2f97be7f30edd79987f7d3b42d886d496"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-freebsd-arm64",
-          "checksum": "ec82d15133af11472b5fbd97de91468acd5fd078c6da32333c9e2d28b5f2da7f"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin-freebsd-arm64",
+          "checksum": "0e01c25e6eea34a2d9f6494005c902604c72ed3eb54b6ab3c5bc7ea38932afda"
         },
         "linux/amd64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-linux-amd64",
-          "checksum": "aa852c85fc840e118ef9fa84080e3615d2e217c45cf2cf641eb69394dfe09960"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin-linux-amd64",
+          "checksum": "67e639849b43d55f0e0963d94fc9345c9c38bbb3fb47f0f463bab82e2547340e"
         },
         "linux/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.1.1/plugin-linux-arm64",
-          "checksum": "610db34996683c478943281cc85d7cf9106afe10a056e2c1fa0420d13311088a"
+          "url": "https://github.com/Panda260/silo-plugin-betterposters/releases/download/v0.2.0/plugin-linux-arm64",
+          "checksum": "900021ca858e05440b24812e0df3434718a41b321cd6f092de0f46d4764b601a"
         }
       },
-      "tag": "v0.1.1",
-      "source_commit": "c6f39ae796c680d495ae22b5fbf56d24a2458e75"
+      "tag": "v0.2.0",
+      "source_commit": "6d60dfd9bb625ac667250f8ab79d81cb1b8bdff7"
     },
     {
       "manifest": {

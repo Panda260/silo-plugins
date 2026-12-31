@@ -1,7 +1,7 @@
 {
   "plugins": [
     {
-      "repository": "Panda260/silo-plugin-betterposters",
+      "repository": "Panda260/silo-plugin-metadata-betterposters",
       "plugin_id": "panda260.betterposters"
     },
     {

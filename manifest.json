@@ -365,7 +365,7 @@
     {
       "manifest": {
         "plugin_id": "panda260.network-access.netbird",
-        "version": "0.1.8",
+        "version": "0.1.9",
         "silo_api_version": "v1",
         "supported_platforms": [
           {
@@ -814,24 +814,24 @@
         }
       },
       "repo_url": "https://github.com/Panda260/silo-plugin-netbird",
-      "checksums_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.8/checksums.txt",
-      "bundle_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.8/plugin.sigstore.json",
+      "checksums_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.9/checksums.txt",
+      "bundle_url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.9/plugin.sigstore.json",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.8/plugin-darwin-arm64",
-          "checksum": "e23ed9117f3eb12fd9a8b4af29a0f7253604980713569085364b6db19e732526"
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.9/plugin-darwin-arm64",
+          "checksum": "b4e0b32d4df94666be4b59491649f1c8629f5a544e69997f77029430662728c6"
         },
         "linux/amd64": {
-          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.8/plugin-linux-amd64",
-          "checksum": "1f8ce45f46aabe6b2bcba88d3d00d1a20590c2fa32de3285ac898c4259a253ee"
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.9/plugin-linux-amd64",
+          "checksum": "10c3b683304b8b35267324f914ae70f4d6287466b2592642f22c08ed578ca3a1"
         },
         "linux/arm64": {
-          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.8/plugin-linux-arm64",
-          "checksum": "e4edd322974f0423108e974ac473fe400bbd44e372421d0b0a683a14120aa99d"
+          "url": "https://github.com/Panda260/silo-plugin-netbird/releases/download/v0.1.9/plugin-linux-arm64",
+          "checksum": "70d9c276eda14e46f03f86aa8ab338de1a543a4c63fedc3973d81fdb40d1bb02"
         }
       },
-      "tag": "v0.1.8",
-      "source_commit": "9ce3760e01f23276e7b3c09eb947fc1c5f3b27b6"
+      "tag": "v0.1.9",
+      "source_commit": "2709c2925a5be1cd99403f3cb42f5e212632b49c"
     },
     {
       "manifest": {
